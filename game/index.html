@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>互动城市 · 新篇章</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235b7cfa'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='white'%3E互%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="bg-orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<!-- 登录 / 创建角色 -->
+<section id="startScreen" class="start-screen">
+  <div class="start-art"></div>
+  <div class="start-overlay"></div>
+  <div class="start-inner">
+    <div class="brand-badge">2026 · 全新互动体验</div>
+    <h1 class="game-title">互动城市<span>新篇章</span></h1>
+    <p class="game-sub">钓鱼 · 种花 · 串门 · 掷骰 —— 一座属于你的温暖小城</p>
+    <div class="start-card">
+      <div id="continueBox" class="continue-box hidden">
+        <div class="continue-avatar" id="continueAvatar"></div>
+        <div><strong id="continueName">居民</strong><small id="continueMeta">Lv.1 见习居民</small></div>
+        <button class="btn btn-primary btn-sm" data-act="continue-game">继续游戏 →</button>
+      </div>
+      <div class="form-row">
+        <label for="nickInput">给自己起个名字</label>
+        <input id="nickInput" type="text" maxlength="12" placeholder="例如：小城新人" autocomplete="off">
+      </div>
+      <div class="form-row">
+        <label>选择形象 <small>国家 / 年龄 / 性别自由搭配</small></label>
+        <div id="avatarBuilder"></div>
+      </div>
+      <button class="btn btn-primary btn-lg btn-block" data-act="new-game">申请入住 · 开始游戏</button>
+      <p class="start-hint">进度自动保存在本机浏览器，可随时回来继续。</p>
+    </div>
+    <div class="start-features">
+      <span>🎣 节奏钓鱼</span><span>🌱 花园养成</span><span>🎲 骰子对决</span><span>🏙️ 城市奇遇</span>
+    </div>
+  </div>
+</section>
+
+<!-- 主应用 -->
+<div id="app" class="app hidden">
+  <header class="topbar">
+    <button class="icon-btn menu-btn" data-act="toggle-sidebar" aria-label="菜单">☰</button>
+    <div class="logo" data-act="go" data-view="city"><span class="logo-mark">互</span><span>互动城市<small>INTERACTIVE</small></span></div>
+    <div class="hud">
+      <div class="hud-item level-hud" title="社会经验">
+        <span class="hud-icon">⭐</span>
+        <div class="hud-text"><b id="hudLevel">Lv.1</b><div class="mini-bar"><i id="hudExpBar"></i></div></div>
+        <small id="hudExp">0 / 100</small>
+      </div>
+      <div class="hud-item cash-hud" title="互动币"><i class="coin-icon" aria-hidden="true"></i><b id="hudCash">500</b><small>G</small></div>
+      <div class="hud-item date-hud" title="游戏季节天气"><span id="hudWeather">☀️</span><span id="hudSeason">春 · 第 1 天</span></div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" data-act="open-help" title="玩法说明">?</button>
+      <button class="icon-btn" data-act="toggle-motion" title="开关动画">✦</button>
+      <button class="profile-chip" data-act="go" data-view="home"><span id="hudAvatar" class="hud-avatar"></span><b id="hudNick">居民</b></button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside id="sidebar" class="sidebar">
+      <div class="nav-label">城市导航</div>
+      <nav id="mainNav" class="nav"></nav>
+      <div class="sidebar-foot">
+        <div class="online-card"><span class="pulse-dot"></span><b>小城在线</b><small id="onlineCount">5 位居民</small></div>
+        <button class="btn btn-outline btn-sm btn-block" data-act="open-admin" style="margin-bottom:8px">🛠️ 管理控制台</button>
+        <button class="btn btn-ghost btn-sm btn-block" data-act="reset-game">重置存档</button>
+      </div>
+    </aside>
+
+    <main id="main" class="main" tabindex="-1"></main>
+
+    <aside class="rightbar">
+      <div class="side-card daily-card">
+        <div class="card-heading"><h3>今日速览</h3><span id="todayDate"></span></div>
+        <div id="todaySummary"></div>
+        <button class="btn btn-outline btn-sm btn-block" data-act="go" data-view="tasks">查看任务 →</button>
+      </div>
+      <div class="side-card tip-card">
+        <div class="card-heading"><h3>小城广播</h3><span class="live-tag">LIVE</span></div>
+        <div id="cityFeed" class="city-feed"></div>
+      </div>
+    </aside>
+  </div>
+
+  <nav id="mobileNav" class="mobile-nav"></nav>
+</div>
+
+<div id="toastArea" class="toast-area" aria-live="polite"></div>
+<div id="modalRoot"></div>
+<div id="fxLayer" class="fx-layer" aria-hidden="true"></div>
+
+<script src="js/i18n-dict.js"></script>
+<script src="js/i18n-overrides.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/data.js"></script>
+<script src="js/avatar.js"></script>
+<script src="js/visuals.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

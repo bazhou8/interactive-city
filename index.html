@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>互动城市 · 新篇章 — 一款装得下青春的互动网页游戏</title>
+<meta name="description" content="互动城市·新篇章：纯静态互动网页游戏，16 大玩法、Q版形象、时时乐透、挖矿淘金、幸运转盘、寻人婚姻、家园装扮，手机电脑都能玩。">
+<style>
+:root{
+  --brand:#5b7cfa;--brand2:#8a6cf6;--ink:#1f2640;--ink2:#4c5573;--muted:#8b93ad;
+  --bg:#f6f8ff;--card:#fff;--line:#e7ecf8;--gold:#f2a93b;--rose:#ff6b8a;--green:#2bb673;
+  --shadow:0 18px 50px rgba(35,45,95,.10);--radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+
+/* 顶部导航 */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;height:66px;display:flex;align-items:center;background:rgba(255,255,255,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:14px;width:100%}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px;white-space:nowrap}
+.brand .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;display:grid;place-items:center;font-size:17px;box-shadow:0 5px 14px rgba(91,124,250,.35)}
+.brand small{display:block;font-size:8px;letter-spacing:2px;color:var(--muted);font-weight:800;margin-top:-3px}
+.nav-links{display:flex;gap:26px;margin-left:auto;font-size:14px;color:var(--ink2);font-weight:600}
+.nav-links a:hover{color:var(--brand)}
+.nav-cta{padding:9px 18px;border-radius:11px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-size:13px;font-weight:800;box-shadow:0 6px 16px rgba(91,124,250,.3);margin-left:8px}
+.nav-cta:hover{transform:translateY(-1px)}
+.menu-toggle{display:none;margin-left:auto;background:none;border:0;font-size:22px;cursor:pointer}
+
+/* Hero */
+.hero{padding:140px 0 70px;background:
+  radial-gradient(900px 460px at 82% 18%,rgba(138,108,246,.20),transparent 60%),
+  radial-gradient(760px 420px at 8% 78%,rgba(91,124,250,.16),transparent 60%),
+  linear-gradient(180deg,#fbfcff,#f6f8ff);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;background:#eef2ff;color:var(--brand);font-size:12px;font-weight:800;margin-bottom:20px}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(43,182,115,.16)}
+.hero h1{font-size:52px;line-height:1.2;margin:0 0 18px;font-weight:900;letter-spacing:-1px}
+.hero h1 .grad{background:linear-gradient(135deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:17px;color:var(--ink2);max-width:520px;margin:0 0 26px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:13px;font-size:15px;font-weight:800;transition:.2s}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;box-shadow:0 10px 24px rgba(91,124,250,.32)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(91,124,250,.4)}
+.btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+.hero-points{display:flex;gap:26px;margin-top:34px;flex-wrap:wrap}
+.hero-points div{display:flex;flex-direction:column}
+.hero-points b{font-size:23px;font-weight:900}
+.hero-points span{font-size:12px;color:var(--muted)}
+.hero-visual{position:relative;display:flex;justify-content:center;align-items:center}
+.phones{display:flex;gap:14px;justify-content:center;align-items:flex-end;transform:rotate(-2deg)}
+.phone{width:210px;border:9px solid #1f2540;border-radius:30px;overflow:hidden;box-shadow:0 24px 50px rgba(25,30,60,.28);background:#1f2540}
+.phone.back{transform:translateY(28px) rotate(6deg);opacity:.92}
+.phone img{width:100%;height:auto}
+.float-badge{position:absolute;background:#fff;border-radius:14px;padding:10px 14px;box-shadow:var(--shadow);font-size:12px;font-weight:800;display:flex;align-items:center;gap:8px;white-space:nowrap;z-index:2}
+.float-badge.a{top:2%;left:0}
+.float-badge.b{bottom:4%;right:0}
+.float-badge .ic{font-size:20px}
+
+/* 数据条 */
+.stats{padding:0 0 64px}
+.stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;text-align:center;box-shadow:0 6px 18px rgba(35,45,95,.05)}
+.stat b{display:block;font-size:30px;font-weight:900;color:var(--brand)}
+.stat span{font-size:13px;color:var(--muted)}
+
+/* 通用 section */
+section{padding:66px 0}
+.sec-head{text-align:center;max-width:720px;margin:0 auto 44px}
+.sec-tag{display:inline-block;font-size:12px;font-weight:900;color:var(--brand2);letter-spacing:2px;margin-bottom:10px}
+.sec-head h2{font-size:36px;margin:0 0 12px;font-weight:900;letter-spacing:-.5px}
+.sec-head p{color:var(--ink2);font-size:15px;margin:0}
+
+/* 功能分段（图文左右交替） */
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-bottom:70px}
+.feature:last-child{margin-bottom:0}
+.feature.reverse .f-img{order:2}
+.f-img{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:#fff}
+.f-img img{width:100%}
+.f-body .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#eef2ff;color:var(--brand);font-weight:900;margin-bottom:14px}
+.f-body h3{font-size:26px;margin:0 0 12px;font-weight:900}
+.f-body p{color:var(--ink2);margin:0 0 16px}
+.f-list{list-style:none;padding:0;margin:0}
+.f-list li{padding:7px 0 7px 26px;position:relative;color:var(--ink2);font-size:14px}
+.f-list li::before{content:"✓";position:absolute;left:0;top:7px;width:18px;height:18px;border-radius:50%;background:#e7f8ef;color:var(--green);font-size:11px;font-weight:900;display:grid;place-items:center}
+
+/* 手机画廊 */
+.gallery-sec{background:linear-gradient(180deg,#fff,#f6f8ff)}
+.gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.gallery .g{border-radius:16px;overflow:hidden;box-shadow:0 10px 26px rgba(35,45,95,.12);border:1px solid var(--line);background:#fff;transition:.3s}
+.gallery .g:hover{transform:translateY(-6px)}
+.gallery img{width:100%}
+.gallery .g span{display:block;text-align:center;font-size:12px;font-weight:800;padding:8px 0;color:var(--ink2)}
+
+/* 玩法网格 */
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.fcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 6px 18px rgba(35,45,95,.05);transition:.25s}
+.fcard:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.fcard .e{font-size:30px}
+.fcard h4{margin:10px 0 6px;font-size:16px}
+.fcard p{margin:0;font-size:13px;color:var(--muted)}
+
+/* CTA */
+.cta{padding:30px 0 90px}
+.cta-box{background:linear-gradient(135deg,#5b7cfa,#8a6cf6);border-radius:26px;padding:56px 40px;text-align:center;color:#fff;box-shadow:0 24px 60px rgba(91,124,250,.32);position:relative;overflow:hidden}
+.cta-box::before,.cta-box::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.10)}
+.cta-box::before{width:320px;height:320px;top:-140px;left:-80px}
+.cta-box::after{width:260px;height:260px;bottom:-140px;right:-60px}
+.cta-box h2{font-size:34px;margin:0 0 10px;position:relative}
+.cta-box p{font-size:15px;opacity:.92;margin:0 0 26px;position:relative}
+.cta-box .btn-primary{background:#fff;color:var(--brand);box-shadow:0 10px 24px rgba(0,0,0,.15)}
+
+/* 页脚 */
+footer{padding:28px 0;text-align:center;color:var(--muted);font-size:12px;border-top:1px solid var(--line);background:#fff}
+
+@media(max-width:960px){
+  .nav-links{display:none}.nav-cta{display:none}.menu-toggle{display:block}
+  .hero-grid{grid-template-columns:1fr;gap:40px}.hero h1{font-size:40px}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .feature,.feature.reverse{grid-template-columns:1fr;gap:24px}.feature.reverse .f-img{order:0}
+  .gallery{grid-template-columns:repeat(3,1fr)}
+  .feats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){
+  .wrap{padding:0 18px}
+  .hero{padding:110px 0 50px}.hero h1{font-size:32px}.hero .lead{font-size:15px}
+  .hero-points{gap:18px}.hero-points b{font-size:19px}
+  .phone{width:150px}.float-badge{display:none}
+  .stats-grid{gap:10px}.stat{padding:16px}.stat b{font-size:24px}
+  section{padding:48px 0}.sec-head h2{font-size:27px}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .feats{grid-template-columns:1fr}
+  .cta-box{padding:40px 22px}.cta-box h2{font-size:26px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mark">互</span><span>互动城市<small>INTERACTIVE</small></span></a>
+    <div class="nav-links">
+      <a href="#features">玩法亮点</a>
+      <a href="#gallery">实机画面</a>
+      <a href="#modules">前台导览</a>
+      <a href="#start">开始游玩</a>
+    </div>
+    <a class="nav-cta" href="#start">即将发布</a>
+    <button class="menu-toggle" aria-label="菜单">☰</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill"><span class="dot"></span> 纯静态 · 免安装 · 打开即玩</span>
+      <h1>欢迎回到<br><span class="grad">互动城市</span></h1>
+      <p class="lead">一座装得下青春记忆的虚拟之城。钓鱼、种花、淘金、开奖、交友、结婚安家——16 大互动玩法，手机电脑无缝畅玩，每一次点击都是一段新故事。</p>
+      <div class="hero-btns" style="margin-top:12px">
+        <a class="btn btn-ghost" style="padding:6px 11px;font-size:12px" href="game/index.html?demo=1&lang=zh">中文</a>
+        <a class="btn btn-ghost" style="padding:6px 11px;font-size:12px" href="game/index.html?demo=1&lang=ja">日本語</a>
+        <a class="btn btn-ghost" style="padding:6px 11px;font-size:12px" href="game/index.html?demo=1&lang=ko">한국어</a>
+        <a class="btn btn-ghost" style="padding:6px 11px;font-size:12px" href="game/index.html?demo=1&lang=en">English</a>
+      </div>
+      <div class="hero-btns">
+        <a class="btn btn-primary" href="#start">🔔 即将发布</a>
+        <a class="btn btn-ghost" href="#features">✦ 探索玩法</a>
+      </div>
+      <div class="hero-points">
+        <div><b>16</b><span>前台玩法</span></div>
+        <div><b>10国</b><span>Q版形象</span></div>
+        <div><b>15</b><span>后台板块</span></div>
+        <div><b>0</b><span>部署依赖</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="float-badge a"><span class="ic">🎱</span> 实时开奖播报</div>
+      <div class="float-badge b"><span class="ic">💞</span> 双人家庭家园</div>
+      <div class="phones">
+        <div class="phone back"><img src="images/mob-lottery.jpg" alt="时时乐透"></div>
+        <div class="phone"><img src="images/mob-city.jpg" alt="中心城区"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="wrap stats-grid">
+    <div class="stat"><b>16</b><span>大互动玩法</span></div>
+    <div class="stat"><b>10 × 4</b><span>国家 · 年龄段形象</span></div>
+    <div class="stat"><b>000-999</b><span>乐透开奖号码</span></div>
+    <div class="stat"><b>4</b><span>语言 · 中日韩英</span></div>
+    <div class="stat"><b>100%</b><span>本地存档 · 数据安全</span></div>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">GAMEPLAY HIGHLIGHTS</span>
+      <h2>玩法亮点</h2>
+      <p>精心设计的互动系统，每一项都能玩上很久</p>
+    </div>
+
+    <div class="feature">
+      <div class="f-img"><img src="images/desk-city.jpg" alt="中心城区"></div>
+      <div class="f-body">
+        <div class="num">01</div>
+        <h3>中心城区 · 一切故事的开始</h3>
+        <p>古风街景的主城，首屏即可看到乐透开奖滚动播报与最新结果卡片，点一下直达投注。每日出城领奖励，串门、钓鱼、种花随心切换。</p>
+        <ul class="f-list">
+          <li>开奖播报与速览卡实时同步、点击直达</li>
+          <li>每日出城奖励，防刷机制完善</li>
+          <li>三栏布局：导航 / 主内容 / 今日速览</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature reverse">
+      <div class="f-img"><img src="images/desk-lottery.jpg" alt="时时乐透"></div>
+      <div class="f-body">
+        <div class="num">02</div>
+        <h3>时时乐透 · 每期都是心跳时刻</h3>
+        <p>每间隔固定时间开奖，随机产生 000-999 三位数字。支持自选号码与随机生成、无上限批量购彩，中奖自动结算并永久记录荣誉。</p>
+        <ul class="f-list">
+          <li>三位开奖球 + 倒计时 + 倍率单价展示</li>
+          <li>我的中奖记录独立存储，清理不丢失</li>
+          <li>后台可配单价、间隔、倍率与清理策略</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="f-img"><img src="images/desk-mine.jpg" alt="居民矿区"></div>
+      <div class="f-body">
+        <div class="num">03</div>
+        <h3>居民矿区 · 挖矿淘金双线赚钱</h3>
+        <p>九宫格矿脉点击开采，矿石品质随机；河边淘金靠时机抓准金光，奖励翻倍。挖矿、淘金都会触发各种随机奇遇事件，惊喜不断。</p>
+        <ul class="f-list">
+          <li>九宫格挖矿 + 淘金小游戏双玩法</li>
+          <li>随机事件：宝石矿脉、塌方、老矿工指点</li>
+          <li>收益 / 成本 / 事件统计一目了然</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature reverse">
+      <div class="f-img"><img src="images/desk-seek.jpg" alt="寻人启事"></div>
+      <div class="f-body">
+        <div class="num">04</div>
+        <h3>寻人婚姻 · 从相遇到安家</h3>
+        <p>十位居民各有国籍、年龄、性格与理想伴侣。按条件搜索、送礼培养好感，达到 60 好感即可求婚。结婚后双方家园合并为「我们的家」。</p>
+        <ul class="f-list">
+          <li>关键词搜索 + 多重筛选快速找到有缘人</li>
+          <li>求婚、誓言、婚礼仪式与亲密值系统</li>
+          <li>双人家园场景，两人同步换装换场景</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery-sec" id="gallery">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">SCREENSHOTS</span>
+      <h2>实机画面</h2>
+      <p>手机端真实截图，16 个视图完整适配</p>
+    </div>
+    <div class="gallery">
+      <div class="g"><img src="images/mob-city.jpg" alt="城区"><span>中心城区</span></div>
+      <div class="g"><img src="images/mob-lottery.jpg" alt="乐透"><span>时时乐透</span></div>
+      <div class="g"><img src="images/mob-mine.jpg" alt="矿区"><span>居民矿区</span></div>
+      <div class="g"><img src="images/mob-seek.jpg" alt="寻人"><span>寻人启事</span></div>
+      <div class="g"><img src="images/mob-home.jpg" alt="家园"><span>我的家园</span></div>
+      <div class="g"><img src="images/mob-wheel.jpg" alt="转盘"><span>幸运转盘</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="modules">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">FRONTEND MODULES</span>
+      <h2>前台全景导览</h2>
+      <p>从生活到娱乐，一座城该有的都在这里</p>
+    </div>
+    <div class="feats">
+      <div class="fcard"><div class="e">🏙️</div><h4>中心城区</h4><p>主城广场，开奖播报、每日出城、今日速览</p></div>
+      <div class="fcard"><div class="e">🎣</div><h4>渔场</h4><p>抛竿垂钓，多种鱼类与稀有金龙鱼</p></div>
+      <div class="fcard"><div class="e">🌷</div><h4>种植园</h4><p>播种浇水，收获玫瑰等作物</p></div>
+      <div class="fcard"><div class="e">🎒</div><h4>背包仓库</h4><p>物品分类、拖拽搬运、仓库扩容</p></div>
+      <div class="fcard"><div class="e">🛒</div><h4>交易市场</h4><p>自由挂单交易，价格由你决定</p></div>
+      <div class="fcard"><div class="e">🏠</div><h4>我的家园</h4><p>皮肤装扮、摆件摆放、访客留言</p></div>
+      <div class="fcard"><div class="e">💬</div><h4>好友私聊</h4><p>加好友、串门、私聊互动</p></div>
+      <div class="fcard"><div class="e">🔍</div><h4>寻人启事</h4><p>按国籍年龄筛选居民，结缘交友</p></div>
+      <div class="fcard"><div class="e">💞</div><h4>婚姻殿堂</h4><p>求婚、婚礼、誓言、亲密值养成</p></div>
+      <div class="fcard"><div class="e">🎱</div><h4>时时乐透</h4><p>三位数字开奖，中奖记录永久保存</p></div>
+      <div class="fcard"><div class="e">⛏️</div><h4>居民矿区</h4><p>挖矿淘金、随机事件、收益统计</p></div>
+      <div class="fcard"><div class="e">🎡</div><h4>幸运转盘</h4><p>每日免费抽奖，多重惊喜奖品</p></div>
+      <div class="fcard"><div class="e">🏅</div><h4>任务成就</h4><p>每日任务与成就系统，持续有目标</p></div>
+      <div class="fcard"><div class="e">🎲</div><h4>骰子对决</h4><p>与 NPC 对掷骰子，比拼运气</p></div>
+      <div class="fcard"><div class="e">🏪</div><h4>商店</h4><p>购买道具、服装、摆件与皮肤</p></div>
+      <div class="fcard"><div class="e">🏆</div><h4>风云榜</h4><p>财富与等级排行，看看谁是大佬</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="start">
+  <div class="wrap">
+    <div class="cta-box">
+      <h2>现在就进城，开启你的新篇章</h2>
+      <p>无需安装、无需注册，双击 index.html 即可开始。手机、电脑都能玩。</p>
+      <a class="btn btn-primary" href="#start">🔔 即将发布</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">版权所有 www.ue8.cn  |  源码制作模板制作 www.iyu.im  |  空间支持感谢cloudflare支持</div>
+</footer>
+
+</body>
+</html>
