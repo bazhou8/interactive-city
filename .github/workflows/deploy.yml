@@ -8,17 +8,25 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      deployments: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Deploy to Cloudflare Pages
-        uses: cloudflare/wrangler-action@v3
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: fe4bb12f15d38fb6efba17e8503bf55d
-          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
-          command: pages deploy . --project-name=interactive-city --branch=main
+          node-version: '22'
+
+      - name: Install Wrangler
+        run: npm install -g wrangler@4.173.1
+
+      - name: Verify Cloudflare token
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: wrangler whoami
+
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: fe4bb12f15d38fb6efba17e8503bf55d
+        run: wrangler pages deploy . --project-name=interactive-city --branch=main
