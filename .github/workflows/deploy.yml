@@ -18,19 +18,17 @@ jobs:
           node-version: '22'
 
       - name: Install Wrangler
-        run: npm install -g wrangler@4.173.1
+        run: |
+          echo "### Install Wrangler" >> $GITHUB_STEP_SUMMARY
+          npm install -g wrangler@4.173.1 2>&1 | tee -a $GITHUB_STEP_SUMMARY
+          wrangler --version 2>&1 | tee -a $GITHUB_STEP_SUMMARY
 
       - name: Deploy to Cloudflare Pages
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: fe4bb12f15d38fb6efba17e8503bf55d
         run: |
-          OUT=$(wrangler pages deploy . --project-name=interactive-city --branch=main 2>&1)
-          RC=$?
-          echo "$OUT"
-          echo "TOKEN_LEN=${#CLOUDFLARE_API_TOKEN}"
-          if [ $RC -ne 0 ]; then
-            MSG=$(echo "$OUT" | tr '\n' ' ' | head -c 600)
-            echo "::error::DEPLOY_FAILED: $MSG"
-            exit $RC
-          fi
+          echo "### Deploy" >> $GITHUB_STEP_SUMMARY
+          echo "TOKEN_LEN=${#CLOUDFLARE_API_TOKEN}" | tee -a $GITHUB_STEP_SUMMARY
+          wrangler pages deploy . --project-name=interactive-city --branch=main 2>&1 | tee -a $GITHUB_STEP_SUMMARY
+          exit ${PIPESTATUS[0]}
