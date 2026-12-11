@@ -147,3 +147,5 @@ Cloudflare 会保留历史版本，出问题可以在 **Deployments** 里一键�
 需要我把这份教程也导出成 Word / PDF 方便发给别人吗？
 
 > 自动部署验证：本站已通过 Git 集成连接 GitHub，push 到 main 会自动部署。
+
+> 自动部署验证：本站已通过 Git 集成连接 GitHub，push 到 main 会自动部署。
